@@ -237,8 +237,18 @@ public class ChatService : IChatService
         await AssertMemberAsync(roomId, senderId, orgId);
 
         var content = dto.Content?.Trim() ?? string.Empty;
-        if (content.Length == 0)
-            throw new BadRequestException("Message content is required.");
+
+        var attachmentInputs = dto.Attachments
+            ?.Where(a => !string.IsNullOrWhiteSpace(a.FileUrl))
+            .ToList()
+            ?? dto.AttachmentUrls
+                ?.Where(url => !string.IsNullOrWhiteSpace(url))
+                .Select(url => new SendMessageAttachmentDto { FileUrl = url })
+                .ToList()
+            ?? new List<SendMessageAttachmentDto>();
+
+        if (content.Length == 0 && attachmentInputs.Count == 0)
+            throw new BadRequestException("Message must have content or attachments.");
 
         if (content.Length > 4000)
             throw new BadRequestException("Message too long (max 4000 chars).");
@@ -274,10 +284,34 @@ public class ChatService : IChatService
             CreatedAt = now,
         };
 
+        foreach (var attachment in attachmentInputs)
+        {
+            var fileUrl = attachment.FileUrl.Trim();
+            var fileName = string.IsNullOrWhiteSpace(attachment.FileName)
+                ? DeriveFileName(fileUrl)
+                : attachment.FileName.Trim();
+
+            message.Attachments.Add(new MessageAttachment
+            {
+                MessageId = message.Id,
+                FileUrl = fileUrl,
+                FileName = Truncate(fileName, 255),
+                ContentType = Truncate(
+                    string.IsNullOrWhiteSpace(attachment.ContentType)
+                        ? "application/octet-stream"
+                        : attachment.ContentType.Trim(),
+                    100),
+                FileSizeBytes = attachment.FileSizeBytes > 0 ? attachment.FileSizeBytes : 0,
+                UploadedAt = now,
+            });
+        }
+
         _db.Messages.Add(message);
         await _db.SaveChangesAsync();
 
-        var preview = content.Length > 100 ? content[..100] + "…" : content;
+        var preview = content.Length > 0
+            ? (content.Length > 100 ? content[..100] + "…" : content)
+            : $"{attachmentInputs.Count} attachment{(attachmentInputs.Count == 1 ? "" : "s")}";
 
         await _db.ChatRooms
             .Where(r => r.Id == roomId && r.OrganizationId == orgId)
@@ -799,6 +833,24 @@ public class ChatService : IChatService
             }).ToList() ?? new List<MessageAttachmentDto>(),
         };
     }
+
+    private static string DeriveFileName(string url)
+    {
+        var path = url.Split('?', '#')[0];
+        var segment = path.Split('/').LastOrDefault();
+        var name = string.IsNullOrWhiteSpace(segment)
+            ? "attachment"
+            : Uri.UnescapeDataString(segment);
+
+        // Uploaded files are stored as "{32-char guid}_{original-name}".
+        if (name.Length > 33 && name[32] == '_' && Guid.TryParseExact(name[..32], "N", out _))
+            name = name[33..];
+
+        return name;
+    }
+
+    private static string Truncate(string value, int maxLength) =>
+        value.Length <= maxLength ? value : value[..maxLength];
 
     private static string EncodeCursor(DateTime createdAt, Guid id)
     {

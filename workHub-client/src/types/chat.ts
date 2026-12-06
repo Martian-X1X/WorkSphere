@@ -94,10 +94,19 @@ export interface MessageAttachment {
 
 export type MessageAttachmentDto = MessageAttachment
 
+export interface SendAttachmentDto {
+  fileUrl: string
+  fileName: string
+  contentType: string
+  fileSizeBytes: number
+}
+
 export interface SendMessageDto {
   content: string
   type?: MessageType
   parentMessageId?: string
+  attachmentUrls?: string[]
+  attachments?: SendAttachmentDto[]
 }
 
 export interface CreateRoomDto {

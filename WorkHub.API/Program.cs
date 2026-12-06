@@ -15,6 +15,7 @@ using WorkHub.Infrastructure.Services;
 using WorkHub.Infrastructure.SignalR;
 using WorkHub.Application.Interfaces;
 using WorkHub.API.Middleware;
+using WorkHub.API.Storage;
 using WorkHub.Application.Services;
 using WorkHub.Application.Settings;
 using WorkHub.Infrastructure.Data.Seeding;
@@ -36,6 +37,14 @@ try
     Log.Information("Starting WorkSphere API...");
 
     var builder = WebApplication.CreateBuilder(args);
+
+    // ── Kestrel body limit — must be >= UploadController [RequestSizeLimit].
+    // The default (~28.6 MB) truncates multi-file uploads before the request
+    // is read, surfacing as a 413 / connection reset with no progress events.
+    builder.WebHost.ConfigureKestrel(options =>
+    {
+        options.Limits.MaxRequestBodySize = 260L * 1024 * 1024; // 260 MB
+    });
 
     // ── Serilog — read full config from appsettings.json ──────────────
     builder.Host.UseSerilog((context, services, configuration) =>
@@ -414,6 +423,7 @@ try
     builder.Services.AddScoped<INotificationService, NotificationService>();
     builder.Services.AddScoped<IAnalyticsService, AnalyticsService>();
     builder.Services.AddScoped<IChatService, ChatService>();
+    builder.Services.AddScoped<IStorageService, LocalStorageService>();
     // ─── Seeder ───────────────────────────────────────────────────────
     builder.Services.AddScoped<DataSeeder>();
 
@@ -490,7 +500,7 @@ try
 
     app.UseHttpsRedirection();
 
-    // ─── Serve uploaded assets (organization logos) ───────────────────
+    // ─── Serve uploaded assets (logos + chat attachments) ─────────────
     app.UseStaticFiles();
 
     app.UseCors("SignalRPolicy");

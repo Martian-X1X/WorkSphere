@@ -46,10 +46,13 @@ export function MessageBubble({
   }
 
   return (
-    <div className={cn(
-      'group flex gap-2 px-4 py-1',
-      isMine ? 'justify-end' : 'justify-start',
-    )}>
+    <div
+      data-testid="message-bubble"
+      className={cn(
+        'group flex gap-2 px-4 py-1',
+        isMine ? 'justify-end' : 'justify-start',
+      )}
+    >
       {!isMine && (
         showAvatar
           ? (
@@ -180,6 +183,8 @@ export function MessageBubble({
               <button
                 type="button"
                 title="React"
+                aria-label="React to message"
+                data-testid="message-react-button"
                 onClick={() => setShowReactions((open) => !open)}
                 className="p-0.5 hover:text-surface-200"
               >
@@ -206,6 +211,8 @@ export function MessageBubble({
                   <button
                     type="button"
                     title="Delete"
+                    aria-label="Delete message"
+                    data-testid="message-delete-button"
                     onClick={() => onDelete(message.id)}
                     className="p-0.5 hover:text-red-400"
                   >

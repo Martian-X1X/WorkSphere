@@ -78,6 +78,16 @@ public class SendMessageDto
     public string Content { get; set; } = string.Empty;
     public string Type { get; set; } = "Text";
     public Guid? ParentMessageId { get; set; }
+    public List<string>? AttachmentUrls { get; set; }
+    public List<SendMessageAttachmentDto>? Attachments { get; set; }
+}
+
+public class SendMessageAttachmentDto
+{
+    public string FileUrl { get; set; } = string.Empty;
+    public string? FileName { get; set; }
+    public string? ContentType { get; set; }
+    public long FileSizeBytes { get; set; }
 }
 
 public class EditMessageDto

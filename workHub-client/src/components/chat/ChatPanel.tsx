@@ -6,11 +6,13 @@ import {
   useActiveRoom, useDeleteMessage, useEditMessage, useLoadMoreMessages,
   useMarkRoomRead, useMessages, useSendMessage, useToggleReaction,
 } from '@/hooks/useChat'
+import { useFileUpload } from '@/hooks/useFileUpload'
 import { useTyping } from '@/hooks/useTyping'
 import { useAuthStore } from '@/stores/authStore'
 import { useChatStore } from '@/stores/chatStore'
 import { useTypingStore } from '@/stores/typingStore'
 import type { Message } from '@/types/chat'
+import type { UploadResultDto } from '@/types/upload'
 import { ChatHeader } from './ChatHeader'
 import { MemberPanel } from './MemberPanel'
 import { MessageInput } from './MessageInput'
@@ -37,6 +39,10 @@ export function ChatPanel({ roomId }: ChatPanelProps) {
   const markRead = useMarkRoomRead(roomId)
   const clearRoomTyping = useTypingStore((s) => s.clearRoom)
   const { onKeyActivity, onStopTyping } = useTyping(roomId)
+  const {
+    attachments, addFiles, removeAttachment,
+    uploadAll, clearAll, isUploading,
+  } = useFileUpload()
 
   const [replyTo, setReplyTo] = useState<Message | null>(null)
   const [membersOpen, setMembersOpen] = useState(false)
@@ -75,9 +81,30 @@ export function ChatPanel({ roomId }: ChatPanelProps) {
     }
   }
 
-  const handleSend = (content: string, parentMessageId?: string) => {
+  const handleSend = async (
+    content: string,
+    uploaded: UploadResultDto[],
+    parentMessageId?: string,
+  ) => {
+    if (!content.trim() && uploaded.length === 0) return
     onStopTyping()
-    sendMessage.mutate({ content, parentMessageId })
+
+    const sent = await sendMessage.mutateAsync({
+      content,
+      parentMessageId,
+      attachmentUrls: uploaded.map((item) => item.url),
+      attachments: uploaded.map((item) => ({
+        fileUrl: item.url,
+        fileName: item.fileName,
+        contentType: item.contentType,
+        fileSizeBytes: item.fileSizeBytes,
+      })),
+    }).then(() => true, () => false)
+
+    if (sent) {
+      setReplyTo(null)
+      clearAll()
+    }
   }
 
   const handleEdit = (messageId: string, content: string) => {
@@ -131,6 +158,11 @@ export function ChatPanel({ roomId }: ChatPanelProps) {
           placeholder={`Message ${room?.type === 'Direct' ? 'your teammate' : 'the room'}...`}
           onKeyActivity={onKeyActivity}
           onStopTyping={onStopTyping}
+          attachments={attachments}
+          onAddFiles={addFiles}
+          onRemoveFile={removeAttachment}
+          onUploadAll={uploadAll}
+          isUploading={isUploading}
         />
       </div>
 

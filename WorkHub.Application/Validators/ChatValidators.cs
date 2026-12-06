@@ -33,10 +33,13 @@ public class SendMessageValidator : AbstractValidator<SendMessageDto>
     public SendMessageValidator()
     {
         RuleFor(x => x.Content)
-            .NotEmpty().WithMessage("Message content is required")
-            .MaximumLength(4000).WithMessage("Message cannot exceed 4000 characters")
-            .Must(content => !string.IsNullOrWhiteSpace(content))
-            .WithMessage("Message cannot be only whitespace");
+            .MaximumLength(4000).WithMessage("Message cannot exceed 4000 characters");
+
+        RuleFor(x => x)
+            .Must(x => !string.IsNullOrWhiteSpace(x.Content)
+                       || (x.AttachmentUrls?.Count ?? 0) > 0
+                       || (x.Attachments?.Count ?? 0) > 0)
+            .WithMessage("Message must have content or attachments.");
 
         RuleFor(x => x.Type)
             .Must(type => Enum.TryParse<MessageType>(type, true, out var parsed)

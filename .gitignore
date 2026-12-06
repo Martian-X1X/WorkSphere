@@ -28,3 +28,10 @@ Desktop.ini
 *.nupkg
 **/packages/
 !**/packages/build/
+
+## Uploaded files
+WorkHub.API/wwwroot/uploads/*
+!WorkHub.API/wwwroot/uploads/.gitkeep
+!WorkHub.API/wwwroot/uploads/logos/
+WorkHub.API/wwwroot/uploads/logos/*
+!WorkHub.API/wwwroot/uploads/logos/.gitkeep

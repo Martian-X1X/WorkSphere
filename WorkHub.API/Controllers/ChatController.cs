@@ -104,8 +104,11 @@ public class ChatController : ControllerBase
         Guid roomId,
         [FromBody] SendMessageDto dto)
     {
-        if (string.IsNullOrWhiteSpace(dto.Content))
-            return BadRequest(ApiResponse.Fail("Message content is required."));
+        var hasAttachments = (dto.AttachmentUrls?.Count ?? 0) > 0
+            || (dto.Attachments?.Count ?? 0) > 0;
+
+        if (string.IsNullOrWhiteSpace(dto.Content) && !hasAttachments)
+            return BadRequest(ApiResponse.Fail("Message must have content or attachments."));
 
         if (dto.Content.Length > 4000)
             return BadRequest(ApiResponse.Fail("Message too long (max 4000 chars)."));
