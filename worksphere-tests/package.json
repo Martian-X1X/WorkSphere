@@ -1,0 +1,27 @@
+{
+  "name": "worksphere-tests",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "test": "playwright test",
+    "test:auth": "playwright test specs/auth.spec.ts",
+    "test:chat": "playwright test specs/chat.spec.ts",
+    "test:presence": "playwright test specs/presence.spec.ts",
+    "test:typing": "playwright test specs/typing.spec.ts",
+    "test:upload": "playwright test specs/upload.spec.ts",
+    "test:notifications": "playwright test specs/notifications.spec.ts",
+    "test:agent": "ts-node agent/agent.ts",
+    "typecheck": "tsc --noEmit",
+    "report": "playwright show-report"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.44.0",
+    "@types/node": "^20.0.0",
+    "dotenv": "^16.4.0",
+    "ts-node": "^10.9.0",
+    "typescript": "^5.4.0"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.17.0"
+  }
+}

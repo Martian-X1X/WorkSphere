@@ -67,6 +67,9 @@ export function NotificationDropdown({
   return (
     <div
       ref={dropdownRef}
+      data-testid="notification-drawer"
+      role="dialog"
+      aria-label="Notifications"
       className={cn(
         'absolute right-0 top-full mt-2 z-50',
         'w-[380px] sm:w-[420px]',

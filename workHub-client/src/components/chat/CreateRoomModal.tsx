@@ -71,8 +71,13 @@ export function CreateRoomModal({
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
       <div className="absolute inset-0 bg-black/60" onClick={onClose} />
 
-      <div className="relative w-full max-w-md bg-surface-900 border border-surface-700
-                      rounded-2xl shadow-2xl flex flex-col max-h-[80vh]">
+      <div
+        role="dialog"
+        aria-modal="true"
+        data-testid="create-room-dialog"
+        className="relative w-full max-w-md bg-surface-900 border border-surface-700
+                      rounded-2xl shadow-2xl flex flex-col max-h-[80vh]"
+      >
         <div className="flex items-center justify-between px-5 py-4
                         border-b border-surface-800">
           <div>

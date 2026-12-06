@@ -21,6 +21,7 @@ export function NotificationBell() {
       {/* ── Bell button ─────────────────────────────────── */}
       <button
         onClick={toggle}
+        data-testid="notification-bell"
         aria-label={`Notifications${unreadCount > 0 ? ` (${unreadCount} unread)` : ''}`}
         className={cn(
           'relative p-2 rounded-xl transition-colors',
@@ -33,7 +34,7 @@ export function NotificationBell() {
 
         {/* Unread badge */}
         {unreadCount > 0 && (
-          <span className={cn(
+          <span data-testid="notification-badge" className={cn(
             'absolute -top-0.5 -right-0.5',
             'min-w-[18px] h-[18px] px-1',
             'bg-red-500 text-white text-[10px] font-bold',

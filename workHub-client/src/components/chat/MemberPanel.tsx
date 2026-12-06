@@ -89,6 +89,8 @@ export function MemberPanel({ roomId, currentUserId, onClose }: MemberPanelProps
           const canRemove = member.userId === currentUserId || isAdminOrOwner()
           return (
             <div key={member.userId}
+                 data-testid="member-row"
+                 data-user-id={member.userId}
                  className="group flex items-center gap-2.5 px-2 py-2 rounded-lg
                             hover:bg-surface-800">
               <UserAvatar

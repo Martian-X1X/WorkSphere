@@ -19,7 +19,10 @@ export function TypingIndicator({ roomId }: TypingIndicatorProps) {
   if (visibleTypers.length === 0) return null
 
   return (
-    <div className="flex items-center gap-2 px-4 py-1.5 min-h-[28px]">
+    <div
+      data-testid="typing-indicator"
+      className="flex items-center gap-2 px-4 py-1.5 min-h-[28px]"
+    >
       <div className="flex items-center gap-0.5">
         {[0, 150, 300].map((delay) => (
           <span

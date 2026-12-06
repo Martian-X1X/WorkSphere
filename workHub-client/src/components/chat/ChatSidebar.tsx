@@ -48,6 +48,7 @@ export function ChatSidebar({ activeRoomId, onSelectRoom }: ChatSidebarProps) {
       <button
         key={room.id}
         type="button"
+        data-testid="room-list-item"
         onClick={() => onSelectRoom(room.id)}
         className={cn(
           'w-full flex items-center gap-2.5 px-2.5 py-2 rounded-xl text-left transition-colors',
@@ -98,9 +99,12 @@ export function ChatSidebar({ activeRoomId, onSelectRoom }: ChatSidebarProps) {
               {room.lastMessagePreview ?? 'No messages yet'}
             </span>
             {room.unreadCount > 0 && (
-              <span className="flex-shrink-0 min-w-[18px] px-1 py-0.5 rounded-full
+              <span
+                data-testid="unread-badge"
+                className="flex-shrink-0 min-w-[18px] px-1 py-0.5 rounded-full
                                bg-primary-600 text-white text-[10px] font-medium
-                               text-center leading-none">
+                               text-center leading-none"
+              >
                 {room.unreadCount > 99 ? '99+' : room.unreadCount}
               </span>
             )}
@@ -132,6 +136,7 @@ export function ChatSidebar({ activeRoomId, onSelectRoom }: ChatSidebarProps) {
               <button
                 type="button"
                 title="New direct message"
+                data-testid="new-dm-button"
                 onClick={() => openModal('dm')}
                 className="p-1.5 rounded-lg text-surface-400 hover:text-surface-100
                            hover:bg-surface-800 transition-colors"
@@ -141,6 +146,7 @@ export function ChatSidebar({ activeRoomId, onSelectRoom }: ChatSidebarProps) {
               <button
                 type="button"
                 title="Create room"
+                data-testid="create-room-button"
                 onClick={() => openModal('room')}
                 className="p-1.5 rounded-lg text-surface-400 hover:text-surface-100
                            hover:bg-surface-800 transition-colors"
@@ -156,6 +162,7 @@ export function ChatSidebar({ activeRoomId, onSelectRoom }: ChatSidebarProps) {
             <input
               value={search}
               onChange={(e) => setSearch(e.target.value)}
+              data-testid="chat-search-input"
               placeholder="Search chats..."
               className="flex-1 bg-transparent py-1.5 text-xs text-surface-100
                          outline-none placeholder:text-surface-600"

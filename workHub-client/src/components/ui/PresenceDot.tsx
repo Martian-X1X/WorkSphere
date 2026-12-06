@@ -18,6 +18,7 @@ export function PresenceDot({ userId, size = 'md', className }: PresenceDotProps
 
   return (
     <span
+      data-testid={isOnline ? 'presence-dot-online' : 'presence-dot-offline'}
       className={cn(
         'rounded-full flex-shrink-0 ring-surface-900',
         sizeMap[size],

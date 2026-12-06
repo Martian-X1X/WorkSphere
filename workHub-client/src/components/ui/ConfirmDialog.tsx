@@ -33,8 +33,14 @@ export function ConfirmDialog({
       />
 
       {/* Dialog */}
-      <div className="relative bg-surface-800 border border-surface-700/50
-                      rounded-2xl shadow-2xl w-full max-w-sm p-6 space-y-4">
+      <div
+        role="dialog"
+        aria-modal="true"
+        aria-label={title}
+        data-testid="confirm-dialog"
+        className="relative bg-surface-800 border border-surface-700/50
+                      rounded-2xl shadow-2xl w-full max-w-sm p-6 space-y-4"
+      >
         <div className="flex items-start gap-3">
           <div className={`w-10 h-10 rounded-xl flex items-center justify-center
                            flex-shrink-0 ${

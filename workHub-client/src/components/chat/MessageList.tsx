@@ -55,18 +55,23 @@ export function MessageList({
     const last = messages[messages.length - 1]
     if (!last || last.id === lastIdRef.current) return
 
-    const shouldScroll = atBottomRef.current || !lastIdRef.current
+    const isInitial = !lastIdRef.current
+    const isMine = last.senderUserId === currentUserId
+    // Always reveal the current user's own message (even if scrolled up);
+    // for incoming messages only follow when already near the bottom.
+    const shouldScroll = isMine || isInitial || atBottomRef.current
     lastIdRef.current = last.id
 
     if (shouldScroll) {
       requestAnimationFrame(() => {
         virtuosoRef.current?.scrollToIndex({
           index: firstItemIndex + messages.length - 1,
-          behavior: 'smooth',
+          // Jump instantly on first load; smooth-scroll for live updates.
+          behavior: isInitial ? 'auto' : 'smooth',
         })
       })
     }
-  }, [firstItemIndex, messages])
+  }, [firstItemIndex, messages, currentUserId])
 
   if (messages.length === 0) {
     return (

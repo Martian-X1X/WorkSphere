@@ -91,6 +91,8 @@ export function ChatHeader({
           type="button"
           onClick={onToggleMembers}
           title="Members"
+          aria-label={`Members (${memberCount})`}
+          aria-expanded={isMembersOpen}
           className={cn(
             'flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs transition-colors',
             isMembersOpen

@@ -10,8 +10,12 @@ import { queryKeys } from '@/lib/queryKeys'
 import { chatService } from '@/services/chatService'
 import { useChatStore } from '@/stores/chatStore'
 import type {
-  ChatRoom, CreateRoomDto, SendMessageDto, EditMessageDto, ToggleReactionDto,
+  ChatRoom, Message, CreateRoomDto, SendMessageDto, EditMessageDto, ToggleReactionDto,
 } from '@/types/chat'
+
+// Stable empty reference so a zustand selector never returns a fresh array
+// (a new `[]` each snapshot makes useSyncExternalStore loop indefinitely).
+const EMPTY_MESSAGES: Message[] = []
 
 // ── List rooms ────────────────────────────────────────────────────
 
@@ -79,7 +83,7 @@ export function useChatMembers(roomId: string) {
 
 export function useMessages(roomId: string) {
   const setMessages = useChatStore((s) => s.setMessages)
-  const storeMessages = useChatStore((s) => s.messages[roomId] ?? [])
+  const storeMessages = useChatStore((s) => s.messages[roomId] ?? EMPTY_MESSAGES)
 
   const query = useQuery({
     queryKey: queryKeys.chat.messages(roomId),

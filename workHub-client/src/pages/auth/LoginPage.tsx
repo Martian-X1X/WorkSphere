@@ -83,11 +83,15 @@ export default function LoginPage() {
 
         {/* Password */}
         <div className="space-y-1.5">
-          <label className="block text-sm font-medium text-surface-300">
+          <label
+            htmlFor="password"
+            className="block text-sm font-medium text-surface-300"
+          >
             Password
           </label>
           <div className="relative">
             <input
+              id="password"
               type={showPassword ? 'text' : 'password'}
               autoComplete="current-password"
               placeholder="••••••••"
