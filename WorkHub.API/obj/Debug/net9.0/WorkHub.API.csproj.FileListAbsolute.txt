@@ -356,3 +356,7 @@ C:\Users\Abdul\AppData\Local\Temp\opencode\day75-build\WorkHub.API.runtimeconfig
 C:\Users\Abdul\AppData\Local\Temp\opencode\day75-build\WorkHub.API.dll
 C:\Users\Abdul\AppData\Local\Temp\opencode\day75-build\WorkHub.API.pdb
 C:\Users\Abdul\AppData\Local\Temp\opencode\day75-build\WorkHub.API.xml
+C:\Users\Abdul\Documents\GitHub\WorkSphere\WorkHub.API\obj\Debug\net9.0\compressed\83zuq9vviy-a98c2i0jij.gz
+C:\Users\Abdul\Documents\GitHub\WorkSphere\WorkHub.API\obj\Debug\net9.0\compressed\i78z6pssss-36pr8snvxk.gz
+C:\Users\Abdul\Documents\GitHub\WorkSphere\WorkHub.API\obj\Debug\net9.0\compressed\x0odrwmvri-4onf2n7ow9.gz
+C:\Users\Abdul\Documents\GitHub\WorkSphere\WorkHub.API\obj\Debug\net9.0\compressed\xck0kwfvm4-5dlzm3q6o0.gz
